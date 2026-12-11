@@ -1,1 +1,55 @@
-
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Математика шаг за шагом</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #f8f9fa 0%, #edeae3 100%);
+    position: relative; overflow: hidden; color: #1a2b4c; padding: 20px;
+  }
+  body::before {
+    content: ''; position: fixed; inset: 0;
+    background-image: linear-gradient(to right, rgba(26, 43, 76, 0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(26, 43, 76, 0.05) 1px, transparent 1px);
+    background-size: 32px 32px; pointer-events: none; z-index: 0;
+  }
+  .container {
+    position: relative; z-index: 1; background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.8); border-radius: 20px;
+    padding: 50px 40px; max-width: 480px; width: 100%; text-align: center;
+    box-shadow: 0 20px 40px rgba(26, 43, 76, 0.08);
+  }
+  h1 { font-size: 32px; font-weight: 700; margin-bottom: 14px; color: #1a2b4c; }
+  .offer { font-size: 16px; color: #4a5b7c; margin-bottom: 36px; line-height: 1.6; }
+  .form-group { display: flex; flex-direction: column; gap: 14px; margin-bottom: 20px; }
+  input[type="text"] {
+    width: 100%; padding: 16px; font-size: 16px; border: 1px solid rgba(26, 43, 76, 0.15);
+    border-radius: 12px; background: rgba(255, 255, 255, 0.9); outline: none; text-align: center;
+  }
+  .btn-login {
+    width: 100%; padding: 16px; font-size: 17px; font-weight: 600;
+    border: none; border-radius: 12px; background: #1a2b4c; color: #fff; cursor: pointer;
+  }
+  .btn-demo {
+    padding: 10px 24px; font-size: 15px; border: 1px solid rgba(26, 43, 76, 0.2);
+    border-radius: 10px; background: transparent; color: #4a5b7c; cursor: pointer;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>Математика шаг за шагом</h1>
+    <p class="offer">ОГЭ, задание 6: дроби и действия с ними — от простого к сложному</p>
+    <div class="form-group">
+      <input type="text" id="codeInput" placeholder="Введите промокод">
+      <button class="btn-login" onclick="window.location.href='dashboard.html'">Войти</button>
+    </div>
+    <button class="btn-demo" onclick="window.location.href='practice.html'">Демо (Банк заданий)</button>
+  </div>
+</body>
+</html>
