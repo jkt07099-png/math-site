@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Личный кабинет</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif; min-height: 100vh;
+    background: linear-gradient(135deg, #f8f9fa 0%, #edeae3 100%);
+    color: #1a2b4c; padding: 20px; display: flex; justify-content: center;
+  }
+  body::before {
+    content: ''; position: fixed; inset: 0;
+    background-image: linear-gradient(to right, rgba(26, 43, 76, 0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(26, 43, 76, 0.05) 1px, transparent 1px);
+    background-size: 32px 32px; pointer-events: none; z-index: 0;
+  }
+  .container {
+    position: relative; z-index: 1; background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px); border-radius: 20px; padding: 40px; max-width: 800px; width: 100%;
+    box-shadow: 0 20px 40px rgba(26, 43, 76, 0.08); margin-top: 20px; margin-bottom: 20px;
+  }
+  .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; padding-bottom: 20px; border-bottom: 1px solid rgba(26,43,76,0.1); }
+  .title { font-size: 26px; font-weight: 700; }
+  .btn-logout { text-decoration: none; color: #d93025; padding: 8px 16px; border: 1px solid #d93025; border-radius: 8px; }
+  .welcome-box { background: linear-gradient(135deg, #164a57 0%, #1a2b4c 100%); color: #fff; padding: 30px; border-radius: 16px; margin-bottom: 30px; }
+  .section-title { font-size: 20px; font-weight: 600; margin-bottom: 16px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+  .card { background: #fff; border-radius: 12px; padding: 24px; border: 1px solid rgba(26,43,76,0.08); display: flex; flex-direction: column; justify-content: space-between; }
+  .badge { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; margin-bottom: 15px; background: rgba(30,142,62,0.1); color: #1e8e3e; }
+  .btn-start { display: block; text-align: center; padding: 12px; border-radius: 8px; background: #164a57; color: #fff; text-decoration: none; font-weight: 600; }
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="title">Личный кабинет</div>
+      <a href="index.html" class="btn-logout">Выйти</a>
+    </div>
+    <div class="welcome-box">
+      <h2>Привет, Ученик! 👋</h2>
+      <p>Выбери тему ниже, чтобы начать обучение.</p>
+    </div>
+    <div class="section-title">📚 Доступные материалы</div>
+    <div class="grid">
+      <!-- Тема 1 -->
+      <div class="card">
+        <div><div class="badge">Доступно</div><h3>Задание №6: Дроби</h3></div>
+        <a href="lesson.html" class="btn-start">Начать</a>
+      </div>
+      <!-- Тема 2 -->
+      <div class="card">
+        <div><div class="badge">Доступно</div><h3>Задание №1-5: Шины</h3></div>
+        <a href="lesson-tires.html" class="btn-start">Начать</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
