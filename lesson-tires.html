@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Задание №1-5: Шины — Математика шаг за шагом</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f8f9fa 0%, #edeae3 100%);
+    color: #1a2b4c; padding: 20px; display: flex; justify-content: center;
+  }
+  body::before {
+    content: ''; position: fixed; inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(26, 43, 76, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(26, 43, 76, 0.05) 1px, transparent 1px);
+    background-size: 32px 32px; pointer-events: none; z-index: 0;
+  }
+  .container {
+    position: relative; z-index: 1;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.8); border-radius: 20px;
+    padding: 40px; max-width: 750px; width: 100%;
+    box-shadow: 0 20px 40px rgba(26, 43, 76, 0.08);
+    margin-top: 20px; margin-bottom: 20px;
+  }
+  .lesson-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 30px; padding-bottom: 20px;
+    border-bottom: 1px solid rgba(26, 43, 76, 0.1);
+  }
+  .lesson-title { font-size: 26px; font-weight: 700; color: #1a2b4c; }
+  .btn-back {
+    text-decoration: none; padding: 8px 16px; font-size: 14px;
+    border: 1px solid rgba(26, 43, 76, 0.2); border-radius: 8px;
+    color: #4a5b7c; transition: all 0.2s;
+  }
+  .btn-back:hover { border-color: #164a57; color: #164a57; background: rgba(22, 74, 87, 0.05); }
+  
+  .lesson-content h2 { font-size: 20px; color: #164a57; margin-top: 30px; margin-bottom: 12px; font-weight: 600; }
+  .lesson-content p { font-size: 16px; line-height: 1.7; color: #3a4a6a; margin-bottom: 16px; }
+  
+  /* Стили для шпаргалки */
+  .cheat-sheet { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px; }
+  .cheat-block {
+    background: #fff; padding: 15px; border-radius: 10px;
+    border: 1px solid rgba(26, 43, 76, 0.1); box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+  }
+  .cheat-block.full { grid-column: span 2; }
+  .cheat-title {
+    font-weight: 600; color: #1a2b4c; margin-bottom: 10px; font-size: 15px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .num-circle {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 24px; height: 24px; border-radius: 50%;
+    background: #f0f4f8; color: #164a57; font-size: 13px; font-weight: bold;
+    border: 1px solid #c0d0e0;
+  }
+  .formula-box {
+    background: #f8f9fa; padding: 12px; border-radius: 8px; text-align: center;
+    font-family: 'Courier New', monospace; font-size: 16px; font-weight: bold;
+    border-left: 3px solid #164a57; margin-top: 10px; overflow-x: auto;
+  }
+  
+  .data-table {
+    width: 100%; border-collapse: collapse; margin: 15px 0;
+    background: #fff; border-radius: 8px; overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05); font-size: 14px;
+  }
+  .data-table th, .data-table td { padding: 10px; text-align: center; border-bottom: 1px solid rgba(26, 43, 76, 0.1); }
+  .data-table th { background: rgba(22, 74, 87, 0.08); font-weight: 600; color: #164a57; }
+
+  .action-area { margin-top: 40px; text-align: center; }
+  .btn-action {
+    display: inline-block; padding: 16px 40px; font-size: 18px; font-weight: 600;
+    border: none; border-radius: 12px; background: #1a2b4c; color: #fff;
+    cursor: pointer; transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(26, 43, 76, 0.2); text-decoration: none;
+  }
+  .btn-action:hover { background: #12203b; transform: translateY(-2px); box-shadow: 0 6px 16px rgba(26, 43, 76, 0.3); }
+  
+  @media (max-width: 600px) {
+    .container { padding: 24px; }
+    .lesson-header { flex-direction: column; align-items: flex-start; gap: 15px; }
+    .cheat-sheet { grid-template-columns: 1fr; }
+    .cheat-block.full { grid-column: span 1; }
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="lesson-header">
+      <div class="lesson-title">Задание №1-5: Шины</div>
+      <a href="dashboard.html" class="btn-back">← В кабинет</a>
+    </div>
+
+    <div class="lesson-content">
+      <p>Задания №1–5 ОГЭ по математике связаны с маркировкой автомобильных шин.</p>
+      
+      <h2>1. Расшифровка маркировки</h2>
+      <p>Маркировка <strong>205/55 R14</strong> означает:</p>
+      <ul>
+        <li><strong>205</strong> — ширина профиля (B) в мм.</li>
+        <li><strong>55</strong> — высота профиля (H) в % от ширины.</li>
+        <li><strong>R14</strong> — диаметр диска (d) в дюймах (1 дюйм = 25.4 мм).</li>
+      </ul>
+
+      <!-- Простая схема -->
+      <div style="text-align: center; margin: 20px 0; padding: 15px; background: #fff; border-radius: 12px; border: 1px solid #ccc;">
+        <svg width="100%" height="200" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(10, 20)">
+            <path d="M 20 150 A 100 100 0 0 1 220 150" fill="none" stroke="#222" stroke-width="25" />
+            <path d="M 45 150 A 75 75 0 0 1 195 150" fill="none" stroke="#fff" stroke-width="5" />
+            <text x="120" y="110" font-family="Arial" font-size="16" fill="#fff" font-weight="bold" text-anchor="middle">195/65 R15</text>
+            <text x="120" y="180" font-family="Arial" font-size="14" fill="#666" text-anchor="middle">Рис. 1</text>
+          </g>
+          <g transform="translate(240, 10)">
+            <ellipse cx="40" cy="90" rx="25" ry="80" fill="none" stroke="#222" stroke-width="15" />
+            <ellipse cx="40" cy="90" rx="15" ry="60" fill="none" stroke="#999" stroke-width="2" />
+            <ellipse cx="90" cy="90" rx="10" ry="50" fill="none" stroke="#666" stroke-width="2" />
+            <circle cx="90" cy="90" r="5" fill="#666" />
+            <line x1="90" y1="40" x2="90" y2="140" stroke="#666" stroke-width="1" />
+            <line x1="50" y1="70" x2="130" y2="110" stroke="#666" stroke-width="1" />
+            <line x1="5" y1="10" x2="5" y2="170" stroke="#d97706" stroke-width="1" />
+            <line x1="0" y1="10" x2="30" y2="10" stroke="#d97706" stroke-width="1" />
+            <line x1="0" y1="170" x2="30" y2="170" stroke="#d97706" stroke-width="1" />
+            <text x="-15" y="95" font-family="Arial" font-size="14" fill="#222" font-style="italic">D</text>
+            <line x1="5" y1="120" x2="5" y2="170" stroke="#d97706" stroke-width="1" />
+            <line x1="0" y1="120" x2="30" y2="120" stroke="#d97706" stroke-width="1" />
+            <text x="-15" y="150" font-family="Arial" font-size="14" fill="#222" font-style="italic">H</text>
+            <line x1="15" y1="185" x2="65" y2="185" stroke="#d97706" stroke-width="1" />
+            <line x1="15" y1="180" x2="15" y2="120" stroke="#d97706" stroke-width="1" />
+            <line x1="65" y1="180" x2="65" y2="120" stroke="#d97706" stroke-width="1" />
+            <text x="40" y="200" font-family="Arial" font-size="14" fill="#222" font-style="italic">B</text>
+            <text x="50" y="220" font-family="Arial" font-size="14" fill="#666" text-anchor="middle">Рис. 2</text>
+          </g>
+        </svg>
+      </div>
+
+      <h2>2. Формулы (шпаргалка)</h2>
+      <div class="cheat-sheet">
+        <div class="cheat-block">
+          <div class="cheat-title"><span class="num-circle">1</span> Ширина профиля</div>
+          <p style="font-size:14px; margin:0;">Первое число в маркировке.</p>
+        </div>
+        <div class="cheat-block">
+          <div class="cheat-title"><span class="num-circle">2</span> Высота профиля (H)</div>
+          <p style="font-size:14px; margin:0;">Процент от ширины.</p>
+          <div class="formula-box" style="margin-top: 5px;">H = (① · ②) / 100</div>
+        </div>
+        <div class="cheat-block">
+          <div class="cheat-title"><span class="num-circle">3</span> Диаметр диска (d)</div>
+          <p style="font-size:14px; margin:0;">Третье число в дюймах. В мм:</p>
+          <div class="formula-box" style="margin-top: 5px;">d = ③ · 25.4</div>
+        </div>
+        <div class="cheat-block">
+          <div class="cheat-title"><span class="num-circle">4</span> Внешний диаметр (D)</div>
+          <p style="font-size:14px; margin:0;">Диаметр диска + две высоты профиля.</p>
+          <div class="formula-box" style="margin-top: 5px;">D = 2H + d</div>
+        </div>
+        <div class="cheat-block full">
+          <div class="cheat-title"><span class="num-circle">5</span> Разница в диаметрах</div>
+          <div class="formula-box" style="margin-top: 5px; font-size: 15px;">
+            Разница = (D<sub>2</sub> - D<sub>1</sub>) / D<sub>завода</sub> · 100%
+          </div>
+        </div>
+      </div>
+      
+      <h2>Пример таблицы из задания</h2>
+      <table class="data-table">
+        <thead>
+          <tr><th>Маркировка</th><th>Ширина (мм)</th><th>Высота (%)</th><th>Диаметр (дюймы)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>175/70 R13</td><td>175</td><td>70</td><td>13</td></tr>
+          <tr><td>185/65 R14</td><td>185</td><td>65</td><td>14</td></tr>
+          <tr><td><strong>195/65 R15</strong></td><td><strong>195</strong></td><td><strong>65</strong></td><td><strong>15</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="action-area">
+      <!-- Пока ведет на заглушку, скоро сделаем тест -->
+      <a href="#" class="btn-action" onclick="alert('Тест по шинам появится на следующем шаге!')">Перейти к заданиям →</a>
+    </div>
+  </div>
+</body>
+</html>
